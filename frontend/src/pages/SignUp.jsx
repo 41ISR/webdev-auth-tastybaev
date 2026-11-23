@@ -2,11 +2,34 @@ import { useState } from "react"
 import Button from "../components/Button"
 import Input from "../components/Input"
 import { Link } from "react-router-dom"
+import { api } from "../api/api"
 
 const SignUp = () => {
     const [error, setError] = useState("")
 
-    const handleSubmit = () => {}
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        setError("")
+        
+        if (e.target.password.value !== e.target.password2.value) {
+            setError("Пароли не совпадают")
+            return
+        }
+
+        const user = {
+            username: e.target.username.value,
+            password: e.target.password.value,
+            email: e.target.email.value,
+        }
+
+        try {
+            const res = api.registerUser()
+        } catch (error) {
+            console.error(error)
+            setError(error.response.data.error)
+        }
+
+    }
 
     return (
         <div className="auth-page">
