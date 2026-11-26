@@ -1,0 +1,12 @@
+import { create } from "axios";
+import {persist} from "zustand/middleware"
+export const useUserStore = create(persist((set)=>({
+    session: undefined, 
+    setSession: (session) =>set({session: session}),
+    clearSession: () => set({session: undefined})
+}),
+{
+    name:"session-store"
+},
+),
+)
