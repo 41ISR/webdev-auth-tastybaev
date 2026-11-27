@@ -1,10 +1,16 @@
-import { create } from "axios";
+
+import { create } from "zustand";
 import { api } from "../api/api";
 
-export const  useMessageStore = create((set) => ({
-    message: [],
+export const useMessageStore = create((set) => ({
+    messages: [],
+
     getMessages: async () => {
-        const res = await api.getMessages
-        set ({messgaes: res.data})
+        try {
+            const res = await api.getMessages();
+            set({ messages: res });
+        } catch (error) {
+            console.error("Ошибка загрузки сообщений:", error);
+        }
     }
-}))
+}));

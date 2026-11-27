@@ -32,6 +32,8 @@ const createMessages = async (message) => {
     return res
 }
 
+
+
 apiInstance.interceptors.request.use((config) => {
     const {session} = useUserStore.getState()
     if(session?.token) config.headers.Authorization =`Bearer ${session.token}`
@@ -39,10 +41,28 @@ apiInstance.interceptors.request.use((config) => {
 })
 
 
+const deleteMessage = async (id) => {
+    const res = await apiInstance.delete(`/messages/${id}`)
+    return res
+}
+
+const likeMessage = async (id) => {
+    const res = await apiInstance.like(`/messages/${id}`)
+    return res
+}
+
+const reportMessage = async (id) =>{
+    const res = await apiInstance.like(`/messages/${id}`)
+    return res
+}
+
 export const api = {
     registerUser,
     loginUser,
     getMessages,
-    createMessages
+    createMessages,
+    deleteMessage,
+    likeMessage,
+    reportMessage,
 };
 
